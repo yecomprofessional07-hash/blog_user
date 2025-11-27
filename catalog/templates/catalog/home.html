@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block title %}Inicio - Mi Tienda{% endblock %}
+
+{% block content %}
+<div style="text-align: center; padding: 50px 0;">
+    <h1>Bienvenido a Nuestra Tienda</h1>
+    <p>Descubre nuestros productos exclusivos</p>
+    <a href="{% url 'product_list' %}" class="btn">Ver Catálogo</a>
+</div>
+{% endblock %}

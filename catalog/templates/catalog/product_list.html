@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Catálogo - Mi Tienda{% endblock %}
+
+{% block content %}
+<h1>Nuestros Productos</h1>
+<p>Descubre nuestra selección exclusiva</p>
+
+<div class="products-grid">
+    {% for product in products %}
+    <div class="product-card">
+        {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-image">
+        {% endif %}
+        <h3>{{ product.name }}</h3>
+        <p class="price">${{ product.price }}</p>
+        <p>{{ product.short_description }}</p>
+        <a href="{% url 'product_detail' product.pk %}" class="btn">Ver Detalles</a>
+    </div>
+    {% empty %}
+    <p>No hay productos disponibles en este momento.</p>
+    {% endfor %}
+</div>
+{% endblock %}

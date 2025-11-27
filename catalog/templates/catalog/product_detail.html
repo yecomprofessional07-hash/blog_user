@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ product.name }} - Mi Tienda{% endblock %}
+
+{% block content %}
+<a href="{% url 'product_list' %}">← Volver al catálogo</a>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 20px;">
+    <div>
+        {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.name }}" style="width: 100%; border-radius: 8px;">
+        {% endif %}
+    </div>
+    
+    <div>
+        <h1>{{ product.name }}</h1>
+        <p class="price" style="font-size: 1.5em;">${{ product.price }}</p>
+        
+        <h3>Descripción completa:</h3>
+        <p>{{ product.full_description }}</p>
+        
+        <div style="margin-top: 30px;">
+            <button style="background: #28a745; color: white; border: none; padding: 15px 30px; 
+                          border-radius: 5px; font-size: 1.1em; cursor: pointer;">
+                Añadir al Carrito
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}
